@@ -1,9 +1,33 @@
 ***
 ### [開発] GitBash で GitHub から project を clone する
+
+■ 初期設定
 exe GitBash
 $ cd /c/myfolder/_git
 $ git init
+設定値の確認
+$ git config --global --list
+$ git config user.name
 
+$ git config --global user.name "John Doe"
+$ git config --global user.email johndoe@example.com
+$ git config --global color.ui auto
+
+設定値の保存先
+$HOMEディレクトリ ― C:\Documents and Settings\$USER か C:\Users\$USER
+e.g.
+C:\Users\Administrator\git
+C:\Program Files\Git\etc
+
+ref.
+GitHubでユーザ名・パスワード省略（push, pull）
+http://qiita.com/azusanakano/items/8dc1d7e384b00239d4d9
+特定のGitリポジトリだけAuthorを変更する
+http://qiita.com/sasaplus1/items/a12e95aa234139f1f8f7
+
+
+
+■ サンプルアプリ
 $ git clone git://github.com/SpringSource/spring-mvc-showcase.git
 $ cd spring-mvc-showcase
 $ mvn tomcat7:run [-Dmaven.tomcat.port=<port no.>] (In case 8080 is busy] 
