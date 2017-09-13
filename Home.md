@@ -1,7 +1,14 @@
 ***
 ### [開発] Apache Maven を install する
 
-JDK and JAVA_HOME - done
+JDK* and JAVA_HOME
+http://www.oracle.com/technetwork/java/javase/downloads/index.html
+Java Platform (JDK) 8u144
+for 32bit env >> 「x64」ではなく「x86 (jdk-7u75-windows-i586.exeなど)」を選択すること
+* Java Development Kit (32 bit)
+ref.
+WindowsにJDK7をインストールする
+http://qiita.com/zonoscript/items/b8999267295bd9e442b1
 
 download
 http://maven.apache.org/download.cgi
