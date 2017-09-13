@@ -14,6 +14,10 @@ $ cd spring-petclinic
 $ ./mvnw spring-boot:run
 
 access petclinic here: http://localhost:8080/
+
+note:
+fork(フォーク) GitHubの機能の1つで、GitHubにある他の開発者のリポジトリをGitHub上でcloneすること
+
 ref.
 https://github.com/spring-projects/spring-petclinic
 https://github.com/spring-projects/spring-mvc-showcase
