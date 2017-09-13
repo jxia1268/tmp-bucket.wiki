@@ -5,6 +5,7 @@
 exe GitBash
 $ cd /c/myfolder/_git
 $ git init
+$ git config --global user.name hogehoge
 設定値の確認
 $ git config --global --list
 $ git config user.name
