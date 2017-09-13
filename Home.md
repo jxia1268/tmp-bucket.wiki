@@ -1,4 +1,26 @@
 ***
+### [開発] GitBash で GitHub から project を clone する
+exe GitBash
+$ cd /c/myfolder/_git
+$ git init
+
+$ git clone git://github.com/SpringSource/spring-mvc-showcase.git
+$ cd spring-mvc-showcase
+$ mvn tomcat7:run [-Dmaven.tomcat.port=<port no.>] (In case 8080 is busy] 
+Access the deployed web application at: http://localhost:8080/spring-mvc-showcase/
+
+$ git clone https://github.com/spring-projects/spring-petclinic.git
+$ cd spring-petclinic
+$ ./mvnw spring-boot:run
+
+access petclinic here: http://localhost:8080/
+ref.
+https://github.com/spring-projects/spring-petclinic
+https://github.com/spring-projects/spring-mvc-showcase
+https://github.com/spring-projects/spring-boot/tree/master/spring-boot-samples
+
+
+***
 ### [開発] Apache Maven を install する
 
 JDK* and JAVA_HOME
