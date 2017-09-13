@@ -11,5 +11,8 @@ Finish
 
 tag.
 STS Git eclipse import project 
+ref.
+gitのプロジェクトをEclipseでインポートする
+http://d.hatena.ne.jp/mintsu123/20140303/1393857425
 
 ***
