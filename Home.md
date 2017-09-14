@@ -1,4 +1,17 @@
 ***
+### [開発] getter/setterが煩わしいのでロンボックを入れる
+
+close STS
+https://projectlombok.org/download
+exe jar
+start STS
+rebuild project
+
+ref.
+Eclipse：lombokインストール手順
+http://web-dev.hatenablog.com/entry/eclipse/lombok
+
+***
 ### [開発] GitBash で GitHub から project を clone する
 
 ■ 初期設定
