@@ -1,4 +1,16 @@
 ***
+### [開発][DB][H2] H2DBの永続化
+tag.
+Spring H2 DB 永続化 インメモリ
+
+ref.
+Spring Boot お勉強　その３　～H2DBの永続化～
+http://yosshio0426.hatenadiary.com/entry/2014/07/21/070153
+Common application properties
+https://docs.spring.io/spring-boot/docs/current/reference/htmlsingle/#common-application-properties
+
+
+***
 ### [開発] getter/setterが煩わしいのでロンボックを入れる
 
 close STS
