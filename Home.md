@@ -34,9 +34,27 @@ affix
 scrollspy
 tab
 
-***
-### 
+ref.
+Bootstrap3日本語リファレンス
+http://bootstrap3.cyberlab.info/javascript/
 
+***
+### [開発] Masonryで動的なタイル画面を作りたい
+
+大きさの異なる複数のブロックを隙間無くタイル状(レンガ状)に自動整列してくれる素敵な輩、
+Masonry
+Cascading grid layout library
+https://masonry.desandro.com/
+MIT License
+
+CDN
+<script src="https://unpkg.com/masonry-layout@4/dist/masonry.pkgd.min.js"></script>
+<!-- or -->
+<script src="https://unpkg.com/masonry-layout@4/dist/masonry.pkgd.js"></script>
+
+ref.
+Masonryの使い方：サイズの異なるBOXをタイル状に整列
+https://allabout.co.jp/gm/gc/402549/
 
 ***
 ### 
