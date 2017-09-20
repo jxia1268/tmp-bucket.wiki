@@ -10,7 +10,8 @@ x-forwarded-proto liferay http https tomcat Spring Springboot
 ref.
 Fixing Mixed Content Warnings in Liferay DXP, October 27, 2016
 http://www.xtivia.com/liferay-dxp-fixing-mixed-content-warnings/
-
+Customize Tomcat’s proxy configuration
+https://docs.spring.io/spring-boot/docs/current/reference/html/howto-embedded-servlet-containers.html#howto-customize-tomcat-behind-a-proxy-server
 ***
 ### [開発] BPMN と Activiti
 
