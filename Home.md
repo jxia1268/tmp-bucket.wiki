@@ -28,7 +28,7 @@ https://www.activiti.org/
 
 
 ***
-### [開発] BootstrapなkeywordsというかJavaScript
+### [開発] BootstrapなkeywordsというかJavaScriptというかjQuery
 Masonry
 affix
 scrollspy
