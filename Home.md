@@ -440,10 +440,13 @@ $ java -cp /tmp/h2.jar org.h2.tools.RunScript -url jdbc:h2:./data -user USER -pa
 ファイルがロックされていてアクセスできない場合
 ISEが発生する
 Caused by: java.lang.IllegalStateException: The file is locked: nio:/etc/myapp/h2/db.mv.db [1.4.196/7]
-回避策
+回避策① コピペしたファイルを使う
 $ cd /etc/myapp/h2
 $ cp db.mv.db db_tmp4dump.mv.db
 $ java -cp h2-1.4.196.jar org.h2.tools.Script -url jdbc:h2:file:/etc/myapp/h2/db_tmp4dump  -user myid -password mypass -script backup_test.sql
+回避策② ファイルロックをやめる
+jdbcを設定しているプロパティで以下のようにFILE_LOCKをオフにする
+jdbc:h2:./data/mine;DB_CLOSE_ON_EXIT=TRUE;FILE_LOCK=NO
 
 
 ■ 候補手段③
