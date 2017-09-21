@@ -17,6 +17,7 @@ https://docs.spring.io/spring-boot/docs/current/reference/html/howto-embedded-se
 ### [開発] BPMN と Activiti
 
 ■ BPMNなルール
+# Business Process Modeling Notation, BPMN
 
 1 「横長四角形」を書きロール(e.g. 役割・所属部署)で区切り（スイムレーン）
 2 タスクを「角丸四角形」を並べ（アクティビティ）
