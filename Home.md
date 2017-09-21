@@ -406,7 +406,97 @@ http://maven.apache.org/pom.html
 http://maven.apache.org/xsd/maven-4.0.0.xsd
 
 ***
-### 
+### [開発][H2] リモートのしかもバーチャル上にあるしかも埋め込み式のH2のデータを見たい
+
+tag
+H2 frontends client tool database shell web console
+
+
+■ 候補手段①
+SQLでリカバリ用のダンプSQLを取って、それをエディタで見る
+
+-- ダンプ
+SCRIPT TO 'backup.sql'
+-- リストア
+RUNSCRIPT FROM 'backup.sql'
+
+
+■ 候補手段②
+H2に付属しているツールでリカバリ用のダンプSQLを取って、それをエディタで見る
+H2のjarファイルをクラスパスに追加
+接続情報やダンプするファイル名などはコマンドラインオプションで指定
+
+# ダンプ
+$ java -cp h2-1.4.190.jar org.h2.tools.Script -url jdbc:h2:~/.gitbucket/data -user sa -password sa -script backup.sql
+# リストア
+$ java -cp h2-1.4.190.jar org.h2.tools.RunScript -url jdbc:h2:~/.gitbucket/data -user sa -password sa -script backup.sql
+
+JARを取得してやる場合
+$ wget http://repo1.maven.org/maven2/com/h2database/h2/1.4.185/h2-1.4.185.jar -O /tmp/h2.jar
+$ java -cp /tmp/h2.jar org.h2.tools.Script -url jdbc:h2:./data -user USER -password PASS -script backup.sql.gz  -options compression gzip
+$ mv ./data.mv.db{,backup}
+$ java -cp /tmp/h2.jar org.h2.tools.RunScript -url jdbc:h2:./data -user USER -password PASS -script backup.sql.gz  -options compression gzip
+
+ファイルがロックされていてアクセスできない場合
+ISEが発生する
+Caused by: java.lang.IllegalStateException: The file is locked: nio:/etc/myapp/h2/db.mv.db [1.4.196/7]
+回避策
+$ cd /etc/myapp/h2
+$ cp db.mv.db db_tmp4dump.mv.db
+$ java -cp h2-1.4.196.jar org.h2.tools.Script -url jdbc:h2:file:/etc/myapp/h2/db_tmp4dump  -user myid -password mypass -script backup_test.sql
+
+
+■ 候補手段③
+H2公式のShell Toolでどうにかできる？のか？
+
+$ java -cp /tmp/h2.jar org.h2.tools.Shell -url jdbc:h2:./data -user USER -password PASS
+
+connection details
+URL       jdbc:h2:tcp://localhost/~/test1
+Driver    org.h2.Driver
+User      sa
+Password  sa
+Connected
+Commands are case insensitive; SQL statements end with ';'
+help or ?      Display this help
+list           Toggle result list mode
+maxwidth       Set maximum column width (default is 100)
+show           List all tables
+describe       Describe a table
+quit or exit   Close the connection and exit
+
+
+■ 候補手段④
+H2公式のWeb Consoleでどうにかできる？のか？
+
+java -cp %CuramSDEJ%\drivers\h2.jar org.h2.tools.Server -tcp -web
+java -cp %CuramSDEJ%\drivers\h2-1.3.176.jar org.h2.tools.Server -tcp -web
+http://localhost:8082/
+
+
+■ 候補手段⑤
+アプリを起動してブラウザから H2 Web Console にアクセスする
+http://localhost:8080/h2_console
+
+
+ref.
+H2のデータをダンプ・リストアする
+http://takezoe.hatenablog.com/entry/2015/12/31/194443
+H2データベースのダンプ、リストアをする
+http://masasuzu.hatenadiary.jp/entry/2015/01/23/H2%E3%83%87%E3%83%BC%E3%82%BF%E3%83%99%E3%83%BC%E3%82%B9%E3%81%AE%E3%83%80%E3%83%B3%E3%83%97%E3%80%81%E3%83%AA%E3%82%B9%E3%83%88%E3%82%A2%E3%82%92%E3%81%99%E3%82%8B
+The Shell Tool
+http://www.h2database.com/html/tutorial.html#shell_tool
+How to use H2 shell
+http://opensource-soa.blogspot.jp/2009/03/how-to-use-h2-shell.html
+Embedding H2 in an Application, The H2 Console Application
+http://www.h2database.com/html/quickstart.html
+Starting the H2 Web Console
+https://www.ibm.com/support/knowledgecenter/SS8S5A_6.2.0/com.ibm.curam.content.doc/install_DevelopmentEnvironment/c_install_startingh2console.html
+Getting started with the H2 database
+http://nunobrito1981.blogspot.jp/2017/06/getting-started-with-h2-database.html
+How to configure Spring Security to access H2 database console in Spring Boot project
+http://javasampleapproach.com/spring-framework/spring-security/configure-spring-security-access-h2-database-console-spring-boot-project
+
 ***
 ### 
 ***
