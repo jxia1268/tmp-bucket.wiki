@@ -16,6 +16,23 @@ https://docs.spring.io/spring-boot/docs/current/reference/html/howto-embedded-se
 ***
 ### [開発] BPMN と Activiti
 
+■ BPMNなルール
+
+1 「横長四角形」を書きロール(e.g. 役割・所属部署)で区切り（スイムレーン）
+2 タスクを「角丸四角形」を並べ（アクティビティ）
+3 「矢印」でつなぎ（シーケンスフロー）
+4 開始を「細円」、終了を「太円」につなぐ（開始/終了イベント）
+
+二者択一分岐
+5 普通の道に「ヒゲ」を付ける　（デフォルトフロー）
+6 普通じゃない道に「小さなひし形」を付ける　（制御フロー）
+
+※ 条件式自体の書き込みは不要
+※ 「ヒゲ」や「小さなひし形」にはコメントを付けると可読性向上に有用
+
+※ 全選択分流（AND分岐) や 複数選択分流(OR分岐) は避け、 単一選択(XOR分岐)のみにするのが好ましい。(図の煩雑化回避の為)
+
+ref.
 BPMN 超入門
 https://www.questetra.com/ja/features/modeling/bpmn-introduction/
 
