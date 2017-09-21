@@ -12,6 +12,7 @@ Fixing Mixed Content Warnings in Liferay DXP, October 27, 2016
 http://www.xtivia.com/liferay-dxp-fixing-mixed-content-warnings/
 Customize Tomcat’s proxy configuration
 https://docs.spring.io/spring-boot/docs/current/reference/html/howto-embedded-servlet-containers.html#howto-customize-tomcat-behind-a-proxy-server
+
 ***
 ### [開発] BPMN と Activiti
 
@@ -128,6 +129,205 @@ Masonryの使い方：サイズの異なるBOXをタイル状に整列
 https://allabout.co.jp/gm/gc/402549/
 
 ***
-### 
+### [開発] Java再入門 2017
+ドットインストールから見出しだけ抽出
+
+01 Javaを使ってみる
+概要
+公式サイト
+必要となる知識
+レッスンにおける環境
+OpenJDKのインストール
+
+02 Javaが動作する原理を理解しよう
+Javaが動作する原理
+JDK
+JRE, JVM
+
+03 はじめてのJavaプログラム
+MyApp.java
+コンパイル
+実行
+コメントの書き方
+
+04 変数を使ってみる
+変数の宣言
+値の代入
+動作確認
+
+05 さまざまなデータ型を使ってみる
+文字
+整数
+浮動小数点数
+文字列
+特殊文字
+
+06 データの演算をしてみる
+数値の演算
+文字列の連結
+
+07 データ型の変換をしてみる
+キャスト
+動作確認
+
+08 ifで条件分岐をしてみる
+if ... else if ... else ...
+比較演算子
+論理演算子
+条件演算子
+
+09 switchで条件分岐をしてみる
+switch
+
+10 whileで繰り返し処理をしてみる
+while
+do ... while
+
+11 forで繰り返し処理をしてみる
+for
+break
+continue
+
+12 配列を使ってみる
+配列の宣言
+要素へのアクセス
+
+13 配列の要素を操作してみる
+forとの組み合わせ
+length
+
+14 データ型とメモリの関係を理解する
+基本データ型
+参照型
+メモリの使い方
+
+15 基本データ型と参照型を理解する
+挙動の違い
+文字列型に関する注意事項
+
+16 メソッドを使ってみる
+メソッドの作り方
+メソッドの使い方
+
+17 メソッドをオーバーロードしてみる
+変数の有効範囲
+メソッドのオーバーロード
+
+18 クラスを使ってみる
+クラスの作り方
+インスタンスの作り方
+動作確認
+
+19 コンストラクタを使ってみる
+コンストラクタ
+コンストラクタのオーバーロード
+this()
+
+20 クラスを継承してみる
+クラスの継承
+super()
+メソッドのオーバーライド
+アノテーション
+
+21 パッケージとアクセス権を理解する
+パッケージ
+アクセス修飾子
+
+22 パッケージを使ってみる
+パッケージへの分類
+
+23 パッケージをコンパイルしてみる
+import
+コンパイル
+実行
+
+24 getter､setterを使ってみる
+getter
+setter
+
+25 static修飾子を使ってみる
+static修飾子
+クラス変数
+クラス・メソッド
+
+26 イニシャライザを使ってみる
+staticイニシャライザ
+インスタンスイニシャライザ
+
+27 final修飾子を使ってみる
+final修飾子
+
+28 抽象クラスを使ってみる
+抽象クラス
+抽象メソッド
+
+29 インターフェースを作ってる
+インターフェースの作り方
+インターフェースの使い方
+
+30 列挙型を作ってみる
+列挙型の作り方
+列挙型の使い方
+
+31 例外処理を扱ってみる
+例外処理
+try ... catch ... finally ...
+動作確認
+
+32 ラッパークラスを使ってみる
+ラッパークラス
+相互変換の方法
+
+33 ジェネリクスを使ってみる
+ジェネリクス
+動作確認
+
+34 スレッド処理を実装してみる
+スレッドの作り方
+スレッドの実行方法
+Runnableインターフェース
+
+35 無名クラス､ラムダ式を使ってみる
+無名クラス
+関数型インターフェース
+ラムダ式
+
+36 Stringクラスを使ってみる
+Stringクラスのメソッド
+文字列の比較
+
+37 printfメソッドを使ってみる
+printf()
+String.format()
+
+38 Math､Randomクラスを使ってみる
+Mathクラス
+Randomクラス
+
+39 ArrayListを使ってみる
+ArrayList
+LinkedList
+
+40 HashSetを使ってみる
+HashSet
+TreeSet
+LinkedHashSet
+
+41 HashMapを使ってみる
+HashMap
+TreeMap
+LinkedHashMap
+
+42 Stream APIを使ってみる
+stream()
+filter()
+map()
+forEach()
+
+43 LocalDateTimeクラスを使ってみる
+LocalDateTimeクラス
+
+ref.
+http://dotinstall.com/lessons/basic_java_v2
 
 ***
