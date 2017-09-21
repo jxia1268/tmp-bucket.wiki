@@ -349,3 +349,71 @@ ref.
 http://dotinstall.com/lessons/basic_java_v2
 
 ***
+### [開発] Movenのpomを美しく書きたい
+まずは順番。ご本家以上に極めているとこなど無いと盲信して猛進したいところだけど、、
+
+<'project xmlns="http://maven.apache.org/POM/4.0.0"
+　　xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+　　xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+　　<'modelVersion>4.0.0<'/modelVersion>
+
+　　<'groupId>...<'/groupId>
+　　<'artifactId>...<'/artifactId>
+　　<'version>...<'/version>
+　　<'packaging>...<'/packaging>
+　　
+　　<'!-- ■依存関係設定 -->
+　　<'dependencies>...<'/dependencies>
+　　<'parent>...<'/parent>
+　　<'dependencyManagement>...<'/dependencyManagement>
+　　<'modules>...<'/modules>
+　　<'properties>...<'/properties>
+
+　　<'!-- ■ビルド設定 -->
+　　<'build>...<'/build>
+　　
+　　<'!-- ■レポート出力設定 -->
+　　<'reporting>...<'/reporting>
+
+　　<'!-- ■プロジェクト情報設定 -->
+　　<'name>...<'/name>
+　　<'description>...<'/description>
+　　<'url>...<'/url>
+　　<'inceptionYear>...<'/inceptionYear>
+　　<'licenses>...<'/licenses>
+　　<'organization>...<'/organization>
+　　<'developers>...<'/developers>
+　　<'contributors>...<'/contributors>
+
+　　<'!-- ■環境情報設定 -->
+　　<'issueManagement>...<'/issueManagement>
+　　<'ciManagement>...<'/ciManagement>
+　　<'mailingLists>...<'/mailingLists>
+　　<'scm>...<'/scm>
+　　<'prerequisites>...<'/prerequisites>
+　　<'repositories>...<'/repositories>
+　　<'pluginRepositories>...<'/pluginRepositories>
+　　<'distributionManagement>...<'/distributionManagement>
+　　<'profiles>...<'/profiles>
+<'/project>
+
+ref.
+Maven2、Maven3のPOMの書き方まとめ〜全体概要編〜
+http://blog.pepese.com/entry/20130509/1368091668
+ご本家 － Apache Maven Project
+http://maven.apache.org/pom.html
+ポムスキーマ
+http://maven.apache.org/xsd/maven-4.0.0.xsd
+
+***
+### 
+***
+### 
+***
+### 
+***
+### 
+***
+### 
+***
+### 
