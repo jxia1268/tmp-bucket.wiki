@@ -479,6 +479,10 @@ http://localhost:8082/
 
 ■ 候補手段⑤
 アプリを起動してブラウザから H2 Web Console にアクセスする
+@application.properties
+spring.h2.console.enabled=true
+spring.h2.console.path=/console
+@browser
 http://localhost:8080/h2_console
 
 
