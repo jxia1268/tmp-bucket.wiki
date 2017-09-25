@@ -503,6 +503,8 @@ Getting started with the H2 database
 http://nunobrito1981.blogspot.jp/2017/06/getting-started-with-h2-database.html
 How to configure Spring Security to access H2 database console in Spring Boot project
 http://javasampleapproach.com/spring-framework/spring-security/configure-spring-security-access-h2-database-console-spring-boot-project
+How to use H2 embeded database in spring application, Use H2 in spring boot application
+http://shengwangi.blogspot.jp/2016/02/how-to-use-h2-embeded-database-in-spring.html
 
 ***
 ### 
