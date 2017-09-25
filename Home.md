@@ -14,6 +14,52 @@ Customize Tomcat’s proxy configuration
 https://docs.spring.io/spring-boot/docs/current/reference/html/howto-embedded-servlet-containers.html#howto-customize-tomcat-behind-a-proxy-server
 
 ***
+### [開発][H2] Web ConsoleからDB確認したい
+ref.
+org.h2.tools.Server
+http://atetric.com/atetric/javadoc/com.h2database/h2/1.4.187/src-html/org/h2/tools/Server.html
+How to query H2 database, Programming notes
+http://winfinit.tumblr.com/post/75821439086/how-to-query-h2-database
+H2SQLのバックアップとリストア
+http://symfoware.blog68.fc2.com/blog-category-28.html
+
+log.
+$ java -cp h2-1.4.196.jar org.h2.tools.Server -webAllowOthers -tcpAllowOthers
+
+/etc/{app-name}/h2 # java -cp h2-1.4.196.jar org.h2.tools.Server -webAllowOthers -tcpAllowOthers
+TCP server running at tcp://{remote-server-ip}:9092 (others can connect)
+PG server running at pg://{remote-server-ip}:5435 (only local connections)
+Web Console server running at http://{remote-server-ip}:8082 (others can connect)
+Failed to start a browser to open the URL http://{remote-server-ip}:8082: Browser detection failed and system property h2.browser not set
+
+$ java -cp h2*.jar org.h2.tools.Server -baseDir /etc/{app-name}/h2 -tcpAllowOthers -webAllowOthers
+
+/etc/{app-name}/h2 # java -cp h2*.jar org.h2.tools.Server -baseDir /etc/{app-name}/h2 -tcpAllowOthers -webAllowOthers
+TCP server running at tcp://{remote-server-ip}:38441 (others can connect)
+PG server running at pg://{remote-server-ip}:33141 (only local connections)
+The Web Console server could not be started. Possible cause: another server is already running at http://{remote-server-ip}:8082
+Failed to start a browser to open the URL http://{remote-server-ip}:8082: Browser detection failed and system property h2.browser not set
+Exception in thread "main" org.h2.jdbc.JdbcSQLException: Exception opening port "8082" (port may be in use), cause: "java.net.BindException: Address in use (Bind failed)" [90061-19
+6]
+        at org.h2.message.DbException.getJdbcSQLException(DbException.java:345)
+        at org.h2.message.DbException.get(DbException.java:168)
+        at org.h2.util.NetUtils.createServerSocketTry(NetUtils.java:180)
+        at org.h2.util.NetUtils.createServerSocket(NetUtils.java:146)
+        at org.h2.server.web.WebServer.start(WebServer.java:342)
+        at org.h2.tools.Server.start(Server.java:484)
+        at org.h2.tools.Server.runTool(Server.java:323)
+        at org.h2.tools.Server.main(Server.java:118)
+Caused by: java.net.BindException: Address in use (Bind failed)
+        at java.net.PlainSocketImpl.socketBind(Native Method)
+        at java.net.AbstractPlainSocketImpl.bind(AbstractPlainSocketImpl.java:387)
+        at java.net.ServerSocket.bind(ServerSocket.java:375)
+        at java.net.ServerSocket.<init>(ServerSocket.java:237)
+        at java.net.ServerSocket.<init>(ServerSocket.java:128)
+        at org.h2.util.NetUtils.createServerSocketTry(NetUtils.java:176)
+        ... 5 more
+/etc/{app-name}/h2 # 
+
+***
 ### [開発] BPMN と Activiti
 
 ■ BPMNなルール
