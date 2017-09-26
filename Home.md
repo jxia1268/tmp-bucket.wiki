@@ -15,13 +15,22 @@ https://docs.spring.io/spring-boot/docs/current/reference/html/howto-embedded-se
 
 ***
 ### [開発][H2] Web ConsoleからDB確認したい
-ref.
-org.h2.tools.Server
-http://atetric.com/atetric/javadoc/com.h2database/h2/1.4.187/src-html/org/h2/tools/Server.html
-How to query H2 database, Programming notes
-http://winfinit.tumblr.com/post/75821439086/how-to-query-h2-database
-H2SQLのバックアップとリストア
-http://symfoware.blog68.fc2.com/blog-category-28.html
+@application.properties
+spring.datasource.url=jdbc:h2:file:/etc/hoge/h2/db;DB_CLOSE_ON_EXIT=FALSE;AUTO_RECONNECT=TRUE
+spring.datasource.username=userid
+spring.datasource.password=password
+spring.h2.console.enabled=true
+spring.h2.console.path=/h2_console
+spring.h2.console.settings.web-allow-others=true
+
+@WebBrowser
+https://www.hogehoge.com/hoge/h2_console/
+Generic H2 (Embedded)
+org.h2.Driver
+jdbc:h2:file:/etc/hoge/h2
+userid
+password
+>> Connect
 
 log.
 $ java -cp h2-1.4.196.jar org.h2.tools.Server -webAllowOthers -tcpAllowOthers
@@ -58,6 +67,14 @@ Caused by: java.net.BindException: Address in use (Bind failed)
         at org.h2.util.NetUtils.createServerSocketTry(NetUtils.java:176)
         ... 5 more
 /etc/{app-name}/h2 # 
+
+ref.
+org.h2.tools.Server
+http://atetric.com/atetric/javadoc/com.h2database/h2/1.4.187/src-html/org/h2/tools/Server.html
+How to query H2 database, Programming notes
+http://winfinit.tumblr.com/post/75821439086/how-to-query-h2-database
+H2SQLのバックアップとリストア
+http://symfoware.blog68.fc2.com/blog-category-28.html
 
 ***
 ### [開発] BPMN と Activiti
