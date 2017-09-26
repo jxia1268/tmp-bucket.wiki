@@ -575,7 +575,52 @@ How to use H2 embeded database in spring application, Use H2 in spring boot appl
 http://shengwangi.blogspot.jp/2016/02/how-to-use-h2-embeded-database-in-spring.html
 
 ***
-### 
+### [開発][Java] POJOの種類
+
+以下に上げる名称の総称がPOJOである。
+
+
+■ そもそもの超根本概念 ――――――――――――――――――――
+
+Bean:
+　　Sun Microsystems社のJavaBeans仕様に準拠した再使用可能なオブジェクト
+
+■ データ層側のBean ――――――――――――――――――――
+
+DTO:
+　　Data Transfer Object。データを転送するオブジェクト
+　　データは最終的にはDB処理に利用されることが前提とされている。なのでシリアライズ可能も条件
+　　→ プロセスまたはネットワークの境界を越えて転送する必要がある集計データの集合に対する単純なオブジェクト
+　　→ 性能を考慮してそこそこのカタマリにして転送される
+　　→ 乱暴に言うと、１DB更新単位のBean
+　　# J2EEパターンでは昔はDTOって呼ばずVOって呼び方がされていたらしい
+
+VO:
+　　オブジェクトとしての塊というより、プロパティを基準にしたクラス
+　　☆値が不変であること ＝ 値の設定はコンストラクタのみ、セッターなし、値は不変。
+　　DDD（domain driven design：ドメイン駆動設計）のデザインパターンとされる
+
+Entity:
+　　永続化可能なJavaオブジェクト
+　　データストレージの単位の実体 >> DBのテーブル単位として扱われることが多い
+　　Entityの１インスタンスがDBのレコードの1行に相当する、というイメージ
+
+■ プレゼン層側のBean ――――――――――――――――――――
+
+Form： 
+　　画面上での入力値を保持するクラス
+
+Model： 
+　　Springが用意するMapオブジェクトでViewに渡すオブジェクトになる。
+　　FormはModelに格納されて画面に渡される
+
+
+ref.
+【JavaBeans】BeanとDTOとEntityとVOとFormの違いって何？
+https://yyyank.blogspot.jp/2013/07/javabeansbeandtoentityvoformwhat-is.html
+Springで画面の入力値を受け取る
+http://qiita.com/NagaokaKenichi/items/ea61420b01d37189d997
+
 ***
 ### 
 ***
