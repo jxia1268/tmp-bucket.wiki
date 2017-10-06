@@ -1,6 +1,53 @@
 --------------------------------------------------
 --------------------------------------------------
 --------------------------------------------------
+20171006
+tag: eclipse STS dropins plug GEF ER UML Amateras
+
+■ お題
+クラス図やER図を自動生成したい
+
+■ 方法
+GEFをダウンロードして展開し、
+https://github.com/eclipse/gef/releases
+https://github.com/eclipse/gef/archive/R5_0_0.zip
+gef-R5_0_0.zip
+展開した「gef-R5_0_0」をeclipseのdropinsに移す
+C:\sts-bundle\sts-3.9.0.RELEASE\dropins
+
+アマテラスをダウンロードして展開し、
+http://sourceforge.jp/projects/amateras/downloads/56447/AmaterasUML_1.3.4.zip/
+https://ja.osdn.net/projects/amateras/downloads/56181/net.java.amateras.db_1.0.9.jar/
+展開したものをeclipseのdropinsに移す
+C:\sts-bundle\sts-3.9.0.RELEASE\dropins
+※ jar ファイルを dropins に直格納すること
+
+eclipseを再起動
+コマンドプロンプトに以下を打ち込んで再起動する
+C:\sts-bundle\sts-3.9.0.RELEASE\STS.exe -clean
+
+■ 確認
+STS > Help > Install New Software > What is already installed? > Plug-ins
+CTRL + F で gef ないし amateras を検索し、以下がhitすればOK
+Eclipse GEF (MVC) -- もともと入ってた疑惑あり..
+Project Amateras
+
+■ 使用
+STS > Package Explorer > {project} > New > Other > AmaterasUML > クラス図
+で、任意のクラスをD&Dする
+
+■ 参考
+AmaterasUML
+http://amateras.osdn.jp/cgi-bin/fswiki/wiki.cgi?page=AmaterasUML
+プラグインを手動でインストール
+https://www.javadrive.jp/eclipse3/plugin/index1.html
+GEF
+http://download.eclipse.org/tools/gef/updates/releases/
+amateras-modeler
+https://github.com/takezoe/amateras-modeler
+AmaterasERD
+http://amateras.osdn.jp/cgi-bin/fswiki/wiki.cgi?page=AmaterasERD
+
 --------------------------------------------------
 20171006 - closed
 tag: Activiti REST 
@@ -46,17 +93,18 @@ Raw payload:
 # 8081 : STS > Package Explorer > Servers > Pivotal > catalina.properties > nio.http.port 参照
 # activiti-webapp-rest2 : Activiti-activiti-6.0.0\modules\activiti-webapp-rest2\pom.xml > artifactId 参照
 # activiti-webapp-rest2\pom.xml : STS > Search > File > 対ワークスペース全体で「<packaging>war</packaging>」 検索
+# identity/users : Activiti User Guide ないし、 UserCollectionResource#createUser 参照
 # POST : Create a user, Activiti User Guide 参照
 # authorization : 「Basic 認証 とは」でグーグル
 # Content-Type : ActivitiPublicRestApi.AdminEndpointsApi 参照
 # Accept : ActivitiPublicRestApi.AdminEndpointsApi 参照
 # Raw payload : Create a user, Activiti User Guide 参照
 
-□ 結果
+■ 結果
 Response Code : 201
 Raw : {"id":"tijs","firstName":"Tijs","lastName":"Barrez","url":"http://localhost:8081/activiti-webapp-rest2/service/identity/users/tijs","email":"no-reply@alfresco.org","pictureUrl":null,"password":"pass123"}
 
-□ 参考
+■ 参考
 Create a user, Activiti User Guide, v6.0.0
 https://www.activiti.org/userguide/index.html?_ga=2.257356418.843444075.1507187930-1788343053.1507187930#_create_a_user
 AdminEndpointsApi
