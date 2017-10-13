@@ -1,3 +1,23 @@
+[開発] TomcatでJTAでサーバ起動エラー
+tag.
+Tomcat LifecycleException TomcatInstrumentableClassLoader Spring ClassNotFoundException JTA
+
+■ 事象
+Tomcat起動でエラーになる
+10 13, 2017 5:46:13 午後 org.apache.catalina.loader.WebappLoader startInternal
+重大: LifecycleException 
+java.lang.ClassNotFoundException: org.springframework.instrument.classloading.tomcat.TomcatInstrumentableClassLoader
+	at java.net.URLClassLoader.findClass(Unknown Source)
+	at java.lang.ClassLoader.loadClass(Unknown Source)
+
+■ 対処
+http://central.maven.org/maven2/org/springframework/spring-instrument-tomcat/3.0.4.RELEASE/spring-instrument-tomcat-3.0.4.RELEASE.jar
+から、
+spring-instrument-tomcat-3.0.4.RELEASE.jar
+を取得して、
+C:\Program Files\Apache Software Foundation\Tomcat 8.5\lib
+に格納する
+
 --------------------------------------------------
 20171013
 [開発] Tomcatのserver.xmlにListener追加した途端にClassNotFoundException
