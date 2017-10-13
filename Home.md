@@ -1,4 +1,35 @@
 --------------------------------------------------
+20171013
+[開発] Tomcatのserver.xmlにListener追加した途端にClassNotFoundException
+
+■ 事象
+C:\{workspace}\Servers\Tomcat v8.5 Server at localhost-config\server.xml
+に以下を足した途端にClassNotFoundExceptionでTomcatが起動できなくなる
+<Listener className="com.atomikos.tomcat.AtomikosLifecycleListener"/>
+
+■ 対処
+以下の jar を Tomcat の lib に追加した >> 解決
+対象ライブラリ
+persistence-api-1.0.2.jar
+jta-1.1.jar
+取得先
+http://central.maven.org/maven2/javax/transaction/jta/1.1/jta-1.1.jar http://central.maven.org/maven2/javax/persistence/persistence-api/1.0.2/persistence-api-1.0.2.jar 
+格納先
+C:\Program Files\Apache Software Foundation\Tomcat 8.5\lib
+
+□ ログ
+重大: The required Server component failed to start so Tomcat is unable to start.
+org.apache.catalina.LifecycleException: Failed to start component [StandardServer[8005]]
+　　at org.apache.catalina.util.LifecycleBase.start(LifecycleBase.java:167)
+Caused by: java.lang.NoClassDefFoundError: javax/transaction/TransactionManager
+　　at java.lang.ClassLoader.defineClass1(Native Method)
+Caused by: java.lang.ClassNotFoundException: javax.transaction.TransactionManager
+　　at java.net.URLClassLoader.findClass(Unknown Source)
+
+■ 参考
+Webapps (version 3.7.4) cannot be deployed after installation due to NoSuchMethodError, Zoltán Farkas - 2016-02-12
+https://sourceforge.net/p/guse/discussion/1672628/thread/4aa465ec/
+
 --------------------------------------------------
 [開発] TomcatとAtomikosでJTA
 
