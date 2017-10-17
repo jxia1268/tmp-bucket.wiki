@@ -146,4 +146,218 @@ try {
 　e.printStackTrace();
 }
 
+===============================================================================
+
+[開発] ワークフローエンジン Activiti のカスタマイズ方法
+
+tag. BPMN Activiti Spring customize activiti-ctx.cfg.xml context-param
+
+■ 備考
+
+事半ばで放置中
+Activiti Explorer が v6でも現役なのかが知りたい
+
+以下は、軽量なSpringのブランクプロジェクトで出直しするが宜し。
+
+あと User Guide にあった以下の記述も気になる
+
+6.2.2. Using Spring beans from a process
+When expressions or scripts use Spring beans, those beans have to be available to the engine when executing the process definition. If you are building your own webapp and you configure your process engine in your context as described in the spring integration section, that is straightforward. But bear in mind that you also should update the Activiti rest webapp with that context if you use it. You can do that by replacing the activiti.cfg.xml in the activiti-rest/lib/activiti-cfg.jar JAR file with an activiti-context.xml file containing your Spring context configuration.
+
+--------------------
+
+Activitiを拡張するも独自のアプリに組み込むもProcessEngineを設定をいじれば良い。
+
+□ 参考
+ダウンロード
+https://www.activiti.org/download-links
+activiti-6.0.0.zip (warファイルのみ版) >> https://github.com/Activiti/Activiti/releases/download/activiti-6.0.0/activiti-6.0.0.zip
+Activiti-6.0-release.zip (リポジトリ全部) >> https://github.com/Activiti/Activiti/archive/6.0-release.zip
+cf.
+https://github.com/Activiti/Activiti/tree/6.0-release
+
+ご本家のサンプル達
+https://github.com/Activiti/Activiti/tree/6.0-release/modules/activiti-spring-boot/spring-boot-samples
+ご本家のプロジェクト達
+https://github.com/activiti
+前versionからの変更箇所
+https://www.activiti.org/migration.html
+
+■ Activitiの設定ファイルの読み込み
+アプリのweb.xmlにて以下のようにActivitiの設定ファイル(activiti-ctx.cfg.xml)を読み込むようcontext-paramを指定する。
+もしくは、既存のBean定義ファイルにimportさせる。
+# 単純な軽量の実験アプリを作るのなら前者(context-paramでクラスパスを指定する方法)
+# そこそこのボリュームのアプリに組み込むのなら後者(既存のBean定義ファイルにimportさせる方法)が良かろう
+# web.xmlとかミドル寄りより既存bean定義ファイルなどまだアプリ寄りなとこのが問題切り分けが楽そうだから
+
+□ context-paramを指定する場合
+<'?xml version='1.0' encoding='UTF-8'?>
+<'!DOCTYPE web-app PUBLIC "-//Sun Microsystems, Inc.//DTD Web Application 2.3//EN" "http://java.sun.com/dtd/web-app_2_3.dtd">
+
+<'web-app>
+	<'!-- Spring Application Context location -->
+	<'context-param>
+		<'param-name>contextConfigLocation<'/param-name>
+		<'!-- Root ApplicationContext -->
+		<'param-value>
+			classpath*:META-INF/spring/applicationContext.xml
+			classpath*:META-INF/spring/spring-security.xml
+			classpath*:META-INF/activiti/activiti-ctx.cfg.xml
+		<'/param-value>
+	<'/context-param>
+
+Activitiの設定ファイルでProcessEngineの設定を定義する
+/activitistudy/src/main/resources/META-INF/activiti/activiti-ctx.cfg.xml
+
+□ 既存のBean定義ファイルにimportさせる場合
+/activitistudy/src/main/resources/META-INF/spring/applicationContext.xml
+<'import resource="classpath:/META-INF/activiti/activiti-ctx.cfg.xml" />
+
+
+■ Activitiの設定ファイルの定義例
+/activitistudy/src/main/resources/META-INF/spring/applicationContext.xml
+サンプルはActivitiのテストコードに格納されているクラス参照
+# Eclipse で Activiti 一式を import した後、
+# id="processEngineConfiguration" で CTRL+SHIFT+L すれば良い
+
+<'beans xmlns="http://www.springframework.org/schema/beans"
+　　　 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+　　　 xsi:schemaLocation="http://www.springframework.org/schema/beans　 http://www.springframework.org/schema/beans/spring-beans.xsd
+　　　　">
+
+　　<'!-- 用途に合ったProcessEngineConfiguration実装クラスを指定すること -->
+　　<'bean id="processEngineConfiguration" class="org.activiti.spring.SpringProcessEngineConfiguration">
+　　　　<'!-- デフォルトの規定クラス ProcessEngineConfigurationImpl を使用する場合は
+			h2, hsql, mysql, oracle, postgres, mssql, db2 から選択する
+			参照: org.activiti.engine.impl.cfg.ProcessEngineConfigurationImpl.databaseTypeMappings
+　　　　 -->
+　　　　<'property name="databaseType" value="postgres"/>
+　　　　<'property name="dataSource" ref="dataSource"/><'!-- activitistudy-env.xmlに定義済みのbeanをDI -->
+　　　　<'property name="transactionManager" ref="transactionManager"/><'!-- activitistudy-env.xmlに定義済みのbeanをDI -->
+
+　　　　<'property name="databaseSchemaUpdate" value="true"/>
+　　　　<'property name="deploymentResources" value="classpath*:/process/*.bpmn20.xml"/>
+　　<'/bean>
+
+　　<'bean id="processEngine" class="org.activiti.spring.ProcessEngineFactoryBean">
+　　　　<'property name="processEngineConfiguration" ref="processEngineConfiguration"/>
+　　<'/bean>
+
+<'/beans>
+
+
+■ 依存関係の追記
+/activitistudy/pom.xml
+　　　　<'dependency>
+　　　　　　<'groupId>org.activiti<'/groupId>
+　　　　　　<'artifactId>activiti-engine<'/artifactId>
+　　　　　　<'version>6.0.0<'/version>
+　　　　<'/dependency>
+　　　　<'dependency>
+　　　　　　<'groupId>org.activiti<'/groupId>
+　　　　　　<'artifactId>activiti-spring<'/artifactId>
+　　　　　　<'version>6.0.0<'/version>
+　　　　<'/dependency>
+
+project > context menu > Maven > Update Project
+
+■ ProcessEngineConfiguration の実装クラス
+どれ使うべきかよく分からない時は取り合えずStandaloneProcessEngineConfigurationを使っとけ
+
+org.activiti.engine.ProcessEngineConfiguration
+　⎿ ProcessEngineConfigurationImpl - org.activiti.engine.impl.cfg
+　　　　├ JtaProcessEngineConfiguration
+　　　　├ MultiSchemaMultiTenantProcessEngineConfiguration - org.activiti.impl.cfg.multitenant
+　　　　├ SpringProcessEngineConfiguration
+　　　　⎿ StandaloneProcessEngineConfiguration
+　　　　　　　⎿ StandaloneInMemProcessEngineConfiguration
+
+■ ProcessEngine のビルド方法
+
+方法① デフォルト構成ファイルからProcessEngineを生成する
+ProcessEngine processEngine = ProcessEngineConfiguration.createProcessEngineConfigurationFromResourceDefault().buildProcessEngine();
+独自設定する場合は、buildProcessEngineを呼ぶ前に
+ProcessEngine processEngine = ProcessEngineConfiguration.createProcessEngineConfigurationFromResourceDefault()
+　　.setMailServerHost("gmail.com").setJdbcUsername("mickey").setJdbcPassword("mouse")
+　　.buildProcessEngine();
+
+方法② 独自の構成ファイルからProcessEngineを生成する
+ProcessEngine processEngine = ProcessEngineConfiguration.createStandaloneProcessEngineConfiguration().buildProcessEngine();
+# Standaloneで生成される＝トランザクションはActivitiがサービス毎に管理する
+
+方法③ 試験時に有用な方法
+ProcessEngine processEngine = ProcessEngineConfiguration.createStandaloneInMemProcessEngineConfiguration().buildProcessEngine();
+
+■ Activiti の資材本体と Activiti 資材同士の依存性 - based on Master branch, as of 20171017
+https://github.com/Activiti/Activiti
+
+- activiti-bpmn-converter >> depends on -- activiti-bpmn-model, activiti-process-validation, activiti-bpmn-layout -- parent: activiti-root
+- activiti-bpmn-layout >> depends on -- activiti-bpmn-model -- parent: activiti-root 
+- activiti-bpmn-model >> depends on -- nothing -- parent: activiti-root
+- activiti-engine >> depends on -- activiti-bpmn-converter, activiti-bpmn-model, activiti-process-validation -- parent: activiti-root
+- activiti-image-generator >> depends on -- activiti-bpmn-model -- parent: activiti-root
+- activiti-json-converter >> depends on -- activiti-bpmn-model, activiti-bpmn-converter -- parent: activiti-root
+activiti-process-validation >> depends on -- activiti-bpmn-model -- parent: activiti-root
+activiti-spring >> depends on -- activiti-engine -- parent: activiti-root
+
+activiti-root
+https://mvnrepository.com/artifact/org.activiti/activiti-root/6.0.0
+# 相互参照してる？
+activiti-secure-tasks	6.0.0
+activiti-engine (BPM Engine)	6.0.0
+activiti-spring	6.0.0
+activiti-bpmn-model	6.0.0
+activiti-bpmn-converter	6.0.0
+activiti-json-converter	6.0.0
+activiti-explorer	5.22.0
+activiti-simple-workflow	5.22.0
+activiti-common-rest	6.0.0
+activiti-rest	6.0.0
+activiti-dmn-api	6.0.0
+activiti-dmn-engine	6.0.0
+activiti-dmn-model	6.0.0
+activiti-dmn-xml-converter	6.0.0
+activiti-dmn-json-converter	6.0.0
+activiti-dmn-rest	6.0.0
+activiti-dmn-engine-configurator	6.0.0
+activiti-form-model	6.0.0
+activiti-form-api	6.0.0
+activiti-form-json-converter	6.0.0
+activiti-form-engine	6.0.0
+activiti-form-engine-configurator	6.0.0
+activiti-camel	6.0.0
+activiti-mule	6.0.0
+activiti-crystalball	6.0.0
+activiti-webapp-rest2 (Web App)	6.0.0
+activiti-cxf	6.0.0
+activiti-bpmn-layout	6.0.0
+activiti-process-validation	6.0.0
+activiti-image-generator	6.0.0
+activiti5-engine	6.0.0
+activiti5-spring	6.0.0
+activiti5-compatibility	6.0.0
+activiti5-spring-compatibility	6.0.0
+activiti-jmx	6.0.0
+
+
+■ Referenced file contains errors
+依存するライブラリのバージョンに矛盾があるとBean定義にエラーが出る。
+Description	Resource	Path	Location	Type
+Referenced file contains errors (project-aware://activitistudy/org/springframework/beans/factory/xml/spring-beans-4.3.xsd).　For more information, right click on the message in the Problems View and select "Show Details..."	activitistudy-infra.xml	/activitistudy/src/main/resources/META-INF/spring	line 1	XML Problem
+Referenced file contains errors (project-aware://activitistudy/org/springframework/beans/factory/xml/spring-tool-4.3.xsd).　For more information, right click on the message in the Problems View and select "Show Details..."	activitistudy-infra.xml	/activitistudy/src/main/resources/META-INF/spring	line 1	XML Problem
+Referenced file contains errors (project-aware://activitistudy/org/springframework/context/config/spring-context-4.3.xsd).　For more information, right click on the message in the Problems View and select "Show Details..."	activitistudy-infra.xml	/activitistudy/src/main/resources/META-INF/spring	line 1	XML Problem
+自分のアプリpomにて使用するバージョンを上書き定義して、プロジェクト＞Maven＞Update Project＞プロジェクトクリーンすれば良いが、
+スパゲッティ過ぎて断念。。。
+	<'dependencies>
+		<'dependency>
+			<'groupId>org.springframework<'/groupId>
+			<'artifactId>spring-beans<'/artifactId>
+			<'version>${org.springframework.version}<'/version>
+		<'/dependency>
+	<'/dependencies>
+　　<'properties>
+　　　　<'!-- == Spring Version == --><'!-- althoug activiti-webapp-rest2 is using 4.2.5.RELEASE. -->
+　　　　<'org.springframework.version>4.3.5.RELEASE<'/org.springframework.version>
+　　<'/properties>
+
 
