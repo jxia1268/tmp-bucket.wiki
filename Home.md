@@ -112,7 +112,7 @@ ActivitiTaskAlreadyClaimedException
 4.3. Working with the Activiti services
 
 すぐに動確したいのなら
-Activiti unit test template の org.activiti.MyUnitTest に testUserguideCode() を追加して動かせば良い
+Activiti unit test template の org.activiti.MyUnitTest に testUserguideCode を追加して動かせば良い
 
 4.3.1. Deploying the process
 
@@ -120,13 +120,13 @@ src/test/resources/org/activiti/test に VacationRequest.bpmn20.xml を作成し
 RepositoryService 使って静的情報をデプロイする
 # bpmn20.xml のコードは、https://www.activiti.org/userguide/index.html 参照
 
-｜ProcessEngine processEngine = ProcessEngines.getDefaultProcessEngine();
-｜RepositoryService repositoryService = processEngine.getRepositoryService();
-｜repositoryService.createDeployment()
+｜ProcessEngine processEngine = ProcessEngines.getDefaultProcessEngine;
+｜RepositoryService repositoryService = processEngine.getRepositoryService;
+｜repositoryService.createDeployment
 ｜  .addClasspathResource("org/activiti/test/VacationRequest.bpmn20.xml")
-｜  .deploy();
+｜  .deploy;
 ｜
-｜Log.info("Number of process definitions: " + ｜repositoryService.createProcessDefinitionQuery().count());
+｜Log.info("Number of process definitions: " + ｜repositoryService.createProcessDefinitionQuery.count);
 
 4.3.2. Starting a process instance
 
@@ -138,16 +138,16 @@ RepositoryService 使って静的情報をデプロイする
 
 We’re also providing some process variables at process instance start, because the description of the first user task will use these in its expressions. Process variables are commonly used because they give meaning to the process instances for a certain process definition. Typically, the process variables are what make process instances differ from one another.
 
-｜Map<String, Object> variables = new HashMap<String, Object>();
+｜Map<String, Object> variables = new HashMap<String, Object>;
 ｜variables.put("employeeName", "Kermit");
 ｜variables.put("numberOfDays", new Integer(4));
 ｜variables.put("vacationMotivation", "I'm really tired!");
 ｜
-｜RuntimeService runtimeService = processEngine.getRuntimeService();
+｜RuntimeService runtimeService = processEngine.getRuntimeService;
 ｜ProcessInstance processInstance = ｜runtimeService.startProcessInstanceByKey("vacationRequest", variables);
 ｜
 ｜// Verify that we started a new process instance
-｜Log.info("Number of process instances: " + ｜runtimeService.createProcessInstanceQuery().count());
+｜Log.info("Number of process instances: " + ｜runtimeService.createProcessInstanceQuery.count);
 
 4.3.3. Completing tasks
 
@@ -155,19 +155,19 @@ We’re also providing some process variables at process instance start, because
 
 タスク情報を取得して
 ｜// Fetch all tasks for the management group
-｜TaskService taskService = processEngine.getTaskService();
-｜List<Task> tasks = ｜taskService.createTaskQuery().taskCandidateGroup("management").list();
+｜TaskService taskService = processEngine.getTaskService;
+｜List<Task> tasks = ｜taskService.createTaskQuery.taskCandidateGroup("management").list;
 ｜for (Task task : tasks) {
-｜  Log.info("Task available: " + task.getName());
+｜  Log.info("Task available: " + task.getName);
 ｜}
 
 タスクを完了させる
 ｜ask task = tasks.get(0);
 ｜
-｜Map<String, Object> taskVariables = new HashMap<String, Object>();
+｜Map<String, Object> taskVariables = new HashMap<String, Object>;
 ｜taskVariables.put("vacationApproved", "false");
 ｜taskVariables.put("managerMotivation", "We have a tight deadline!");
-｜taskService.complete(task.getId(), taskVariables);
+｜taskService.complete(task.getId, taskVariables);
 
 4.3.4. Suspending and activating a process
 
@@ -178,7 +178,7 @@ RepositoryService でプロセス定義をサスペンドできる。
 ｜try {
 ｜  runtimeService.startProcessInstanceByKey("vacationRequest");
 ｜} catch (ActivitiException e) {
-｜  e.printStackTrace();
+｜  e.printStackTrace;
 ｜}
 
 4.3.5. Further reading
@@ -223,7 +223,7 @@ valiables はfetchも可能
 つまり、実行(executions)などのタスクが、そのタスクでのみ有効なローカルvariablesを持てるということ
 現在の実行(execution)ないしタスクのオブジェクトに対してvariablesを設定/リトリーブする
 
-｜execution.getVariables();
+｜execution.getVariables;
 ｜execution.getVariables(Collection<String> variableNames);
 ｜execution.getVariable(String variableName);
 ｜
@@ -254,16 +254,261 @@ Activiti の形式変換は UELを使用している。
 ----------------------------------------
 4.9. Debugging unit tests
 
-
-
 ----------------------------------------
 4.10. The process engine in a web application
 
-
+ProcessEngineはスレッドセーフ
+マルチスレッドのWebアプリでの使用も可能
 
 ----------------------------------------
 
+■ RepositoryService
+　－createDeployment
+　－deleteDeployment
+　－setDeploymentCategory
+　－setDeploymentKey
+　－getDeploymentResourceNames
+　－getResourceAsStream
+　－changeDeploymentTenantId
+　－createProcessDefinitionQuery
+　－createNativeProcessDefinitionQuery
+　－createDeploymentQuery
+　－createNativeDeploymentQuery
+　－suspendProcessDefinitionById
+　－suspendProcessDefinitionByKey
+　－activateProcessDefinitionById
+　－activateProcessDefinitionByKey
+　－setProcessDefinitionCategory
+　－getProcessModel
+　－getProcessDiagram
+　－getProcessDefinition
+　－isActiviti5ProcessDefinition
+　－isProcessDefinitionSuspended
+　－getBpmnModel
+　－getProcessDiagramLayout
+　－newModel
+　－saveModel
+　－deleteModel
+　－addModelEditorSource
+　－addModelEditorSourceExtra
+　－createModelQuery
+　－createNativeModelQuery
+　－getModel
+　－getModelEditorSource
+　－getModelEditorSourceExtra
+　－addCandidateStarterUser
+　－addCandidateStarterGroup
+　－deleteCandidateStarterUser
+　－deleteCandidateStarterGroup
+　－getIdentityLinksForProcessDefinition
+　－validateProcess
 
+■ RuntimeService
+ProcessInstance
+　－createProcessInstanceBuilder
+　－startProcessInstanceByKey
+　－startProcessInstanceByKeyAndTenantId
+　－startProcessInstanceById
+　－startProcessInstanceByMessage
+　－startProcessInstanceByMessageAndTenantId
+　－deleteProcessInstance
+XXX
+　－getActiveActivityIds
+　－trigger
+　－updateBusinessKey
+User/Group
+　－addUserIdentityLink
+　－addGroupIdentityLink
+　－addParticipantUser
+　－addParticipantGroup
+　－deleteParticipantUser
+　－deleteParticipantGroup
+　－deleteUserIdentityLink
+　－deleteGroupIdentityLink
+　－getIdentityLinksForProcessInstance
+Variables
+　－getVariables
+　－getVariableInstances
+　－getVariableInstancesByExecutionIds
+　－getVariablesLocal
+　－getVariableInstancesLocal
+　－getVariable
+　－getVariableInstance
+　－hasVariable
+　－getVariableLocal
+　－getVariableInstanceLocal
+　－hasVariableLocal
+　－setVariable
+　－setVariableLocal
+　－setVariables
+　－setVariablesLocal
+　－removeVariable
+　－removeVariableLocal
+　－removeVariables
+　－removeVariablesLocal
+その他
+　－getDataObjects
+　－getDataObjectsLocal
+　－getDataObject
+　－getDataObjectLocal
+　－createExecutionQuery
+　－createNativeExecutionQuery
+　－createProcessInstanceQuery
+　－createNativeProcessInstanceQuery
+　－suspendProcessInstanceById
+　－activateProcessInstanceById
+Event
+　－signalEventReceived
+　－signalEventReceivedWithTenantId
+　－signalEventReceivedAsync
+　－signalEventReceivedAsyncWithTenantId
+　－messageEventReceived
+　－messageEventReceivedAsync
+　－addEventListener
+　－removeEventListener
+　－dispatchEvent
+　－setProcessInstanceName
+　－getEnabledActivitiesFromAdhocSubProcess
+　－executeActivityInAdhocSubProcess
+　－completeAdhocSubProcess
+　－getProcessInstanceEvents
+
+■ TaskService
+基本操作
+　－newTask
+　－saveTask
+　－deleteTask(s)
+　－claim
+　－unclaim
+　－complete
+　－delegateTask
+　－resolveTask
+　－setPriority
+　－setDueDate
+User/Group
+　－setAssignee
+　－setOwner
+　－getIdentityLinksForTask
+　－addCandidateUser
+　－addCandidateGroup
+　－addUserIdentityLink
+　－addGroupIdentityLink
+　－deleteCandidateUser
+　－deleteCandidateGroup
+　－deleteUserIdentityLink
+　－deleteGroupIdentityLink
+Query
+　－createTaskQuery
+　－createNativeTaskQuery
+Variable
+　－set/get/has/removeVariable(s)
+　－set/get/has/removeVariable(s)Local
+　－getVariableInstance(s)
+　－getVariableInstanceLocal
+　－getVariableInstancesLocalByTaskIds
+　－getVariableInstancesLocal
+その他
+　－getDataObject(s)
+　－addComment
+　－getComment
+　－deleteComment(s)
+　－getTaskComments
+　－getCommentsByType
+　－getTaskEvents
+　－getEvent
+　－getProcessInstanceComments
+　－createAttachment
+　－saveAttachment
+　－getAttachment
+　－getAttachmentContent
+　－getTaskAttachments
+　－getProcessInstanceAttachments
+　－deleteAttachment
+　－getSubTasks
+
+■ IdentityService
+User
+　－newUser(String)
+　－saveUser(User)
+　－createUserQuery()
+　－createNativeUserQuery()
+　－deleteUser(String)
+　－checkPassword(String, String)
+　－setAuthenticatedUserId(String)
+　－setUserPicture(String, Picture)
+　－getUserPicture(String)
+　－setUserInfo(String, String, String)
+　－getUserInfo(String, String)
+　－getUserInfoKeys(String)
+　－deleteUserInfo(String, String)
+Group
+　－newGroup(String)
+　－createGroupQuery()
+　－createNativeGroupQuery()
+　－saveGroup(Group)
+　－deleteGroup(String)
+Membership
+　－createMembership(String, String)
+　－deleteMembership(String, String)
+
+■ FormService
+基本操作
+　－saveFormData(String, Map<String, String>)
+StartForm
+　－submitStartFormData
+　－getStartFormKey
+　－getStartFormData
+　－getRenderedStartForm
+TaskForm
+　－submitTaskFormData
+　－getTaskFormKey
+　－getTaskFormData
+　－getRenderedTaskForm
+
+■ HistoryService
+ProcessInstance
+　－createHistoricProcessInstanceQuery
+　－createNativeHistoricProcessInstanceQuery
+　－deleteHistoricProcessInstance(String)
+　－getHistoricIdentityLinksForProcessInstance(String)
+　－createProcessInstanceHistoryLogQuery(String)
+ActivityInstance
+　－createHistoricActivityInstanceQuery
+　－createNativeHistoricActivityInstanceQuery
+TaskInstance
+　－createHistoricTaskInstanceQuery
+　－createNativeHistoricTaskInstanceQuery
+　－deleteHistoricTaskInstance(String)
+　－getHistoricIdentityLinksForTask(String)
+Detail
+　－createHistoricDetailQuery
+　－createNativeHistoricDetailQuery
+VariableInstance
+　－createHistoricVariableInstanceQuery
+　－createNativeHistoricVariableInstanceQuery
+
+■ ManagementService
+getTableCount/Name/MetaData
+createTablePageQuery
+createJobQuery
+createTimerJobQuery
+createSuspendedJobQuery
+createDeadLetterJobQuery
+executeJob
+moveXxxJob
+deleteJob
+deleteTimerJob
+setJobRetries
+etc.
+
+■ DynamicBpmnService
+get/saveProcessDefinitionInfo
+changeServiceTaskClassName
+changeServiceTaskExpression
+changeUserTaskName
+changeUserTaskDueDate
+changeUserTaskPriority
+etc.
 
 
 
